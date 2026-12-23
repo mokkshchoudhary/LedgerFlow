@@ -357,78 +357,80 @@ export default function OverviewPage() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <table className="chart-data">
-                <caption>Daily movement values, in GBP</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">UTC date</th>
-                    <th scope="col" className="numeric">
-                      Capture (+)
-                    </th>
-                    <th scope="col" className="numeric">
-                      Refund (−)
-                    </th>
-                    <th scope="col" className="numeric">
-                      Payout (−)
-                    </th>
-                    <th scope="col">Records</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {chartData.map((day) => {
-                    const dayStart = new Date(`${day.date}T00:00:00Z`);
-                    const nextDay = new Date(dayStart.getTime() + 86400000)
-                      .toISOString()
-                      .slice(0, 10);
-                    const dailyRange = `from=${day.date}T00%3A00%3A00Z&to=${nextDay}T00%3A00%3A00Z`;
-                    return (
-                      <tr key={day.date}>
-                        <th scope="row">{day.date}</th>
-                        <td className="numeric">
-                          <Link
-                            className="text-link"
-                            href={
-                              merchant ? `/m/${merchant.merchant_id}/payments?${dailyRange}` : "#"
-                            }
-                          >
-                            <span className="sr-only">Open capture records: </span>
-                            {formatMoney(day.captured_minor, { signed: true })}
-                          </Link>
-                        </td>
-                        <td className="numeric">
-                          <Link
-                            href={
-                              merchant ? `/m/${merchant.merchant_id}/payments?${dailyRange}` : "#"
-                            }
-                          >
-                            <span className="sr-only">Open refund records: </span>
-                            {formatMoney(day.refunded_minor, { signed: true })}
-                          </Link>
-                        </td>
-                        <td className="numeric">
-                          <Link
-                            href={
-                              merchant ? `/m/${merchant.merchant_id}/payouts?${dailyRange}` : "#"
-                            }
-                          >
-                            <span className="sr-only">Open payout records: </span>
-                            {formatMoney(day.paid_out_minor, { signed: true })}
-                          </Link>
-                        </td>
-                        <td>
-                          <Link
-                            href={
-                              merchant ? `/m/${merchant.merchant_id}/payments?${dailyRange}` : "#"
-                            }
-                          >
-                            Payments and payouts
-                          </Link>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+              <div className="table-wrap">
+                <table className="chart-data">
+                  <caption>Daily movement values, in GBP</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">UTC date</th>
+                      <th scope="col" className="numeric">
+                        Capture (+)
+                      </th>
+                      <th scope="col" className="numeric">
+                        Refund (−)
+                      </th>
+                      <th scope="col" className="numeric">
+                        Payout (−)
+                      </th>
+                      <th scope="col">Records</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {chartData.map((day) => {
+                      const dayStart = new Date(`${day.date}T00:00:00Z`);
+                      const nextDay = new Date(dayStart.getTime() + 86400000)
+                        .toISOString()
+                        .slice(0, 10);
+                      const dailyRange = `from=${day.date}T00%3A00%3A00Z&to=${nextDay}T00%3A00%3A00Z`;
+                      return (
+                        <tr key={day.date}>
+                          <th scope="row">{day.date}</th>
+                          <td className="numeric">
+                            <Link
+                              className="text-link"
+                              href={
+                                merchant ? `/m/${merchant.merchant_id}/payments?${dailyRange}` : "#"
+                              }
+                            >
+                              <span className="sr-only">Open capture records: </span>
+                              {formatMoney(day.captured_minor, { signed: true })}
+                            </Link>
+                          </td>
+                          <td className="numeric">
+                            <Link
+                              href={
+                                merchant ? `/m/${merchant.merchant_id}/payments?${dailyRange}` : "#"
+                              }
+                            >
+                              <span className="sr-only">Open refund records: </span>
+                              {formatMoney(day.refunded_minor, { signed: true })}
+                            </Link>
+                          </td>
+                          <td className="numeric">
+                            <Link
+                              href={
+                                merchant ? `/m/${merchant.merchant_id}/payouts?${dailyRange}` : "#"
+                              }
+                            >
+                              <span className="sr-only">Open payout records: </span>
+                              {formatMoney(day.paid_out_minor, { signed: true })}
+                            </Link>
+                          </td>
+                          <td>
+                            <Link
+                              href={
+                                merchant ? `/m/${merchant.merchant_id}/payments?${dailyRange}` : "#"
+                              }
+                            >
+                              Payments and payouts
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
               <p className="data-as-of">
                 {emptyMovementDays} {emptyMovementDays === 1 ? "day had" : "days had"} no movement.
               </p>

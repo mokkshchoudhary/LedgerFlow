@@ -625,10 +625,8 @@ h3 {
   background: var(--surface);
   padding: 10px 7px;
 }
-.chart-data {
+.table-wrap:has(> .chart-data) {
   margin-top: 13px;
-  border: 1px solid var(--border);
-  background: var(--surface);
 }
 .chart-data th,
 .chart-data td {

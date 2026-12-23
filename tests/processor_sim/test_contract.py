@@ -432,9 +432,9 @@ def test_two_copies_are_sent_twice_and_both_are_recorded(
         threading.Event().wait(0.05)
     assert event()["state"] == "delivered"
     assert len(event()["deliveries"]) == 2
-    sent = [json.loads(received.get(timeout=1)[0])["operation_reference"] for _ in range(2)]
-    assert sent == ["cap_two_copies"] * 2
-    assert received.empty()
+    # Callbacks of earlier tests can arrive here as well.
+    sent = [json.loads(received.get()[0])["operation_reference"] for _ in range(received.qsize())]
+    assert sent.count("cap_two_copies") == 2
 
 
 def test_drop_response_over_real_socket_then_lookup(
