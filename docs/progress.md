@@ -26,7 +26,7 @@ under `.gaffer/`.
 | 6 | Metrics, traces, alerts, runbooks | m6-observe, coordinator | verified on the running release; all read-only runbook commands ran in PowerShell |
 | 6 | Failure lab, wider property tests, load tests, report | m6-lab, coordinator | verified: eight of eight failures, 10,000 orders without and with faults |
 | 7 | Compose release, setup, monitoring profile | infra-stack | verified: all ten services start healthy; capture, refund and payout settled through the containers |
-| 7 | CI workflow and local check script | ci, coordinator | the same steps pass locally; the workflow has never run on GitHub |
+| 7 | CI workflow and local check script | ci, coordinator | the same steps pass locally; GitHub runs since 2026-12-23, see "GitHub runs" |
 | 7 | Backup and restore | m7-backup, rewritten by the coordinator | verified: round trip, damaged dump, changed balance, open work, documented restore |
 | 7 | README, architecture, API examples, evidence | docs, coordinator | verified against the running release |
 | 7 | Clean start | coordinator | verified in a separate Compose project from Git-tracked files only |
@@ -119,9 +119,18 @@ logged in `.gaffer/logs/memory.log`.
 | Wrong statement shows +100, correction and reviewer stay in the history, nothing unresolved at the end | done | `test_demo_discrepancy_plus_100_then_corrected_and_resolved`, `test_resolve_needs_reviewer_and_later_proving_run` |
 | Concurrency, duplicates, restricted access, callback checks, worker recovery, broker outage, late statements have tests | done | `test_two_concurrent_refunds_only_one_reserves`, `test_refund_races_payout_for_same_funds`, `test_cross_tenant_lookups_are_404`, `test_bad_signature_expired_and_mismatched_callback_are_rejected_and_recorded`, `test_late_arrival_after_grace_is_missing`, `docs/evidence/fault-matrix.json` |
 | Roles enforced in API, screens, event streams and exports; no secret in artefacts | done | `test_role_matrix_every_route`, `test_every_merchant_route_is_in_role_matrix`, `test_sse_ends_when_membership_is_removed`; 15 local secret values searched in 278 tracked files, the container logs and the image histories: no match |
-| CI-equivalent checks, browser tests, backup, restore, benchmark and integrity checks have results | done | Table above. The GitHub workflow itself has never run |
+| CI-equivalent checks, browser tests, backup, restore, benchmark and integrity checks have results | done | Table above, and "GitHub runs" below |
 | No fixed numbers posing as live data, no unreachable page, no fake button; pictures show the running build | done | Pictures taken again after the last screen change |
+
+## GitHub runs
+
+The repository was pushed on 2026-12-23. The newest result is on the [Actions page](https://github.com/mokkshchoudhary/LedgerFlow/actions).
+
+| Run | Result | Cause and fix |
+| --- | --- | --- |
+| [51210789044](https://github.com/mokkshchoudhary/LedgerFlow/actions/runs/51210789044) | all four jobs failed | On Linux the setup container could not write into a folder owned by another user (fixed in `compose.yaml` and `setup.py`). With Linux fonts the overview's daily table was 1 pixel wider than a phone screen (it now scrolls in its own box). One unit test needed PostgreSQL (moved to the integration tests). One callback test counted callbacks of earlier tests (fixed) |
+| [51213718964](https://github.com/mokkshchoudhary/LedgerFlow/actions/runs/51213718964) | python, web and browser-smoke passed; integration 307 passed, 1 failed | A demo test copied the first run's evidence before that run's last callback had arrived. The test now waits for it |
 
 ## Next action
 
-None open in this brief. To check the GitHub workflow, push the repository and look at the first run.
+None open in this brief.

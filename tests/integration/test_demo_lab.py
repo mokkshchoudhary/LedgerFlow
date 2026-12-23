@@ -435,8 +435,21 @@ def test_cli_demo_json_has_no_secrets(demo_run):
 def test_second_demo_run_leaves_first_untouched(demo_run):
     context = demo_run
     original_id = context["run"]["run_id"]
+
+    def evidence() -> dict[str, Any]:
+        return context["operator"].get(f"/v1/demo/runs/{original_id}/evidence").json()
+
+    # The first run's own last callback can still be on its way when that run has passed.
+    _wait_until(
+        lambda: all(
+            callback["state"] != "queued"
+            for operation in evidence()["processor_inspector"]
+            for callback in operation["callbacks"]
+        ),
+        description="delivery of the first run's callbacks",
+    )
     before = _run_detail(context, original_id)
-    before_evidence = context["operator"].get(f"/v1/demo/runs/{original_id}/evidence").json()
+    before_evidence = evidence()
 
     old_argv = sys.argv
     output = io.StringIO()
@@ -456,8 +469,7 @@ def test_second_demo_run_leaves_first_untouched(demo_run):
     assert second["run_id"] != original_id
     assert second["merchant_id"] != context["run"]["merchant_id"]
     assert _run_detail(context, original_id) == before
-    after_evidence = context["operator"].get(f"/v1/demo/runs/{original_id}/evidence").json()
-    assert after_evidence == before_evidence
+    assert evidence() == before_evidence
 
 
 def test_demo_uses_two_signed_in_people(demo_run):
