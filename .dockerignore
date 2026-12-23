@@ -1,0 +1,24 @@
+# Never send local credentials or workspace tooling into Docker build contexts.
+.env
+.env.*
+!.env.example
+secrets/
+.git/
+.gaffer/
+.venv/
+venv/
+node_modules/
+**/node_modules/
+**/.next/
+**/coverage/
+**/playwright-report/
+**/test-results/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.hypothesis/
+**/__pycache__/
+**/*.py[cod]
+**/*.log
+dist/
+build/

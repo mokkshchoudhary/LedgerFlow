@@ -1,0 +1,465 @@
+{
+  "acceptance_latency_ms": {
+    "p50_ms": 2510.682,
+    "p95_ms": 2949.335,
+    "p99_ms": 3186.533
+  },
+  "attempts": 11987,
+  "backlog": 2833,
+  "drain_seconds": 600.387,
+  "duplicate_breakdown": {
+    "callback_deliveries": 7176,
+    "matching_retry_attempts": 1987,
+    "message_deliveries": 0
+  },
+  "duplicates": 9163,
+  "duration_seconds": 909.016,
+  "extrapolated": false,
+  "failures": 491,
+  "integrity": {
+    "duplicate_economic_effects": 0,
+    "lost_operations": 0,
+    "successes_without_journal": 0,
+    "unaccounted_accepted": 0
+  },
+  "integrity_checks": {
+    "accepted_orders_have_one_operation": true,
+    "every_accepted_order_accounted": true,
+    "every_operation_reached_provider": true,
+    "ledgerflow_verify_passed": true,
+    "no_backlog_after_drain": false,
+    "no_duplicate_economic_effects": true,
+    "no_lost_operations": true,
+    "no_unresolved_outcomes": true,
+    "requested_workload_reached": true
+  },
+  "journals": 9509,
+  "kind": "ledgerflow_load_result",
+  "metadata": {
+    "clients": 100,
+    "database_bytes": 128642406,
+    "duration_seconds": 909.016,
+    "hardware": {
+      "logical_cpu_count": 16,
+      "physical_cpu_count": 8,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "total_memory_mib": 32620.1
+    },
+    "impairment": "none",
+    "limits": {
+      "max_duration_seconds": 1200,
+      "max_test_database_mib": 2048,
+      "minimum_free_disk_mib": 512,
+      "minimum_free_memory_mib": 400
+    },
+    "orders_with_duplicate_callback_fault": 0,
+    "orders_with_timeout_fault": 0,
+    "process_resources": {
+      "api": {
+        "cpu_seconds": 463.25,
+        "peak_memory_mib": 140.49,
+        "pid": 43164
+      },
+      "locust": {
+        "cpu_seconds": 54.438,
+        "peak_memory_mib": 80.22,
+        "pid": 28936
+      },
+      "processor": {
+        "cpu_seconds": 512.438,
+        "peak_memory_mib": 118.53,
+        "pid": 16676
+      },
+      "relay": {
+        "cpu_seconds": 125.031,
+        "peak_memory_mib": 103.78,
+        "pid": 48776
+      },
+      "scheduler": {
+        "cpu_seconds": 16.172,
+        "peak_memory_mib": 101.97,
+        "pid": 42372
+      },
+      "worker_1": {
+        "cpu_seconds": 109.156,
+        "peak_memory_mib": 106.25,
+        "pid": 50168
+      },
+      "worker_2": {
+        "cpu_seconds": 108.109,
+        "peak_memory_mib": 106.05,
+        "pid": 36044
+      },
+      "worker_3": {
+        "cpu_seconds": 111.469,
+        "peak_memory_mib": 105.54,
+        "pid": 44752
+      },
+      "worker_4": {
+        "cpu_seconds": 110.203,
+        "peak_memory_mib": 105.8,
+        "pid": 34500
+      },
+      "worker_5": {
+        "cpu_seconds": 108.031,
+        "peak_memory_mib": 105.93,
+        "pid": 48392
+      },
+      "worker_6": {
+        "cpu_seconds": 107.219,
+        "peak_memory_mib": 105.84,
+        "pid": 33280
+      },
+      "worker_7": {
+        "cpu_seconds": 108.469,
+        "peak_memory_mib": 106.18,
+        "pid": 11332
+      },
+      "worker_8": {
+        "cpu_seconds": 109.469,
+        "peak_memory_mib": 106.09,
+        "pid": 38720
+      }
+    },
+    "profile": "scale",
+    "requested_order_retries": 1987,
+    "seed": 1042,
+    "slowest_statements": [],
+    "startup_seconds": 57.433,
+    "table_statistics": [
+      {
+        "idx_scan": 264825,
+        "n_tup_ins": 1200,
+        "seq_scan": 4,
+        "seq_tup_read": 0,
+        "table": "accounts"
+      },
+      {
+        "idx_scan": 6,
+        "n_tup_ins": 1,
+        "seq_scan": 2,
+        "seq_tup_read": 1,
+        "table": "alembic_version"
+      },
+      {
+        "idx_scan": 11987,
+        "n_tup_ins": 400,
+        "seq_scan": 3,
+        "seq_tup_read": 0,
+        "table": "api_keys"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 30000,
+        "seq_scan": 1,
+        "seq_tup_read": 0,
+        "table": "audit_events"
+      },
+      {
+        "idx_scan": 7160,
+        "n_tup_ins": 7160,
+        "seq_scan": 4,
+        "seq_tup_read": 0,
+        "table": "callback_receipts"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 4,
+        "seq_tup_read": 0,
+        "table": "dead_letters"
+      },
+      {
+        "idx_scan": 47160,
+        "n_tup_ins": 17160,
+        "seq_scan": 3,
+        "seq_tup_read": 0,
+        "table": "delivery_attempts"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 4,
+        "seq_tup_read": 0,
+        "table": "demo_runs"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 3,
+        "seq_tup_read": 0,
+        "table": "demo_steps"
+      },
+      {
+        "idx_scan": 21987,
+        "n_tup_ins": 10000,
+        "seq_scan": 2,
+        "seq_tup_read": 0,
+        "table": "idempotency_records"
+      },
+      {
+        "idx_scan": 30000,
+        "n_tup_ins": 10000,
+        "seq_scan": 663,
+        "seq_tup_read": 4972981,
+        "table": "inbox_events"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 3,
+        "seq_tup_read": 0,
+        "table": "investigations"
+      },
+      {
+        "idx_scan": 123617,
+        "n_tup_ins": 9509,
+        "seq_scan": 4,
+        "seq_tup_read": 0,
+        "table": "journals"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 3,
+        "seq_tup_read": 0,
+        "table": "login_attempts"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 3,
+        "seq_tup_read": 0,
+        "table": "memberships"
+      },
+      {
+        "idx_scan": 90747,
+        "n_tup_ins": 400,
+        "seq_scan": 2,
+        "seq_tup_read": 0,
+        "table": "merchants"
+      },
+      {
+        "idx_scan": 201978,
+        "n_tup_ins": 10000,
+        "seq_scan": 1496,
+        "seq_tup_read": 13467164,
+        "table": "operations"
+      },
+      {
+        "idx_scan": 400,
+        "n_tup_ins": 1,
+        "seq_scan": 1,
+        "seq_tup_read": 0,
+        "table": "organisations"
+      },
+      {
+        "idx_scan": 66295,
+        "n_tup_ins": 30000,
+        "seq_scan": 9,
+        "seq_tup_read": 194,
+        "table": "outbox_events"
+      },
+      {
+        "idx_scan": 124320,
+        "n_tup_ins": 10000,
+        "seq_scan": 13,
+        "seq_tup_read": 87528,
+        "table": "payments"
+      },
+      {
+        "idx_scan": 822,
+        "n_tup_ins": 0,
+        "seq_scan": 5,
+        "seq_tup_read": 0,
+        "table": "payouts"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 28527,
+        "seq_scan": 95091,
+        "seq_tup_read": 1356353298,
+        "table": "postings"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 1,
+        "seq_tup_read": 0,
+        "table": "reconciliation_exception_history"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 5,
+        "seq_tup_read": 0,
+        "table": "reconciliation_exceptions"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 5,
+        "seq_tup_read": 0,
+        "table": "reconciliation_matches"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 5,
+        "seq_tup_read": 0,
+        "table": "reconciliation_runs"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 4,
+        "seq_tup_read": 0,
+        "table": "refunds"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 6,
+        "seq_tup_read": 0,
+        "table": "reservations"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 825,
+        "seq_tup_read": 0,
+        "table": "statement_imports"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 5,
+        "seq_tup_read": 0,
+        "table": "statement_lines"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 830,
+        "seq_tup_read": 0,
+        "table": "statement_versions"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 4,
+        "seq_tup_read": 0,
+        "table": "user_sessions"
+      },
+      {
+        "idx_scan": 0,
+        "n_tup_ins": 0,
+        "seq_scan": 2,
+        "seq_tup_read": 0,
+        "table": "users"
+      }
+    ],
+    "verification": {
+      "checks": [
+        {
+          "examples": [],
+          "name": "journal_unbalanced",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "journal_shape",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "success_without_journal",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "journal_without_success",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "duplicate_reference",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "clearing_mismatch",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "negative_availability",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "reservation_state",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "status_projection",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "payout_two_people",
+          "ok": true,
+          "violations": 0
+        },
+        {
+          "examples": [],
+          "name": "reconciliation_totals",
+          "ok": true,
+          "violations": 0
+        }
+      ],
+      "ok": true
+    },
+    "versions": {
+      "packages": {
+        "fastapi": "0.168.4",
+        "ledgerflow": "0.1.0",
+        "locust": "2.48.0",
+        "pika": "1.5.2",
+        "psycopg": "3.3.10",
+        "pytest": "9.2.0",
+        "sqlalchemy": "2.1.10"
+      },
+      "postgres": "PostgreSQL 17.10 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+      "python": "3.13.7"
+    },
+    "worker_count": 8
+  },
+  "ok": false,
+  "orders_reached": 10000,
+  "provider_operations": 10000,
+  "provider_successes": 9509,
+  "requested_orders": 10000,
+  "stopped_reason": null,
+  "terminal_orders": 10000,
+  "throughput_orders_per_second": 11.001,
+  "time_to_terminal_ms": {
+    "p50_ms": 269296.722,
+    "p95_ms": 471904.834,
+    "p99_ms": 495256.822
+  },
+  "unique_operations": 10000,
+  "unresolved": 0,
+  "version": 1
+}

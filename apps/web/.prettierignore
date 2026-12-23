@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+test-results
+playwright-report
+package-lock.json
+next-env.d.ts
+AGENTS.md
+src/lib/openapi.d.ts

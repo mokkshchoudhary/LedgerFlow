@@ -1,0 +1,1 @@
+"""Independent fictional processor simulator."""

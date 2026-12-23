@@ -1,0 +1,151 @@
+{
+  "kind": "ledgerflow_fault_matrix",
+  "ok": true,
+  "safety_errors": [],
+  "scenarios": [
+    {
+      "boundary": "API process exits after PostgreSQL commit and before HTTP response",
+      "evidence": {
+        "command_count": 1,
+        "journal_count": 1,
+        "logical_capture_events": 1,
+        "matching_retry_replay": true,
+        "outbox_count": 3,
+        "retry_response": {
+          "operation_id": "op_153830a3835149138d8740b202",
+          "payment_id": "pay_f97fca4a44834e38ab04cb481b",
+          "status": "accepted",
+          "status_url": "/v1/merchants/mer_a4ab0b6231654371951405e4ec/payments/pay_f97fca4a44834e38ab04cb481b"
+        },
+        "verify": {
+          "checks": 11,
+          "ok": true
+        }
+      },
+      "ok": true,
+      "scenario": "api_disconnect_after_commit",
+      "status": "passed"
+    },
+    {
+      "boundary": "private loopback TCP proxy rejects RabbitMQ connections then forwards them",
+      "evidence": {
+        "accepted_command": true,
+        "outbox_after_recovery": "published",
+        "outbox_before_recovery": "unpublished",
+        "relay_alive": true,
+        "verify": {
+          "checks": 11,
+          "ok": true
+        }
+      },
+      "ok": true,
+      "scenario": "broker_down_during_submission",
+      "status": "passed"
+    },
+    {
+      "boundary": "relay process exits after publisher confirm and before outbox mark",
+      "evidence": {
+        "inbox_attempts": 2,
+        "journals": 1,
+        "process_exit_code": 91,
+        "provider_operations": 1,
+        "verify": {
+          "checks": 11,
+          "ok": true
+        }
+      },
+      "ok": true,
+      "scenario": "relay_killed_after_confirm",
+      "status": "passed"
+    },
+    {
+      "boundary": "worker process exits after provider acceptance and before local commit",
+      "evidence": {
+        "journals": 1,
+        "process_exit_code": 91,
+        "provider_operations": 1,
+        "verify": {
+          "checks": 11,
+          "ok": true
+        }
+      },
+      "ok": true,
+      "scenario": "worker_killed_after_capture",
+      "status": "passed"
+    },
+    {
+      "boundary": "delayed terminal callback plus duplicate and stale progress deliveries",
+      "evidence": {
+        "callback_deliveries": 4,
+        "journal_count": 2,
+        "operation_status": [
+          "succeeded",
+          "succeeded"
+        ],
+        "verify": {
+          "checks": 11,
+          "ok": true
+        }
+      },
+      "ok": true,
+      "scenario": "delayed_duplicate_callbacks",
+      "status": "passed"
+    },
+    {
+      "boundary": "concurrent refund and payout reservations contend for one payable balance",
+      "evidence": {
+        "accepted_reservations": 1,
+        "active_reserved_minor": 7000,
+        "available_minor": 5250,
+        "journals": 1,
+        "overspend_count": 0,
+        "verify": {
+          "checks": 11,
+          "ok": true
+        }
+      },
+      "ok": true,
+      "scenario": "refunds_compete_with_payout",
+      "status": "passed"
+    },
+    {
+      "boundary": "provider outage exhausts bounded attempts before audited redrive",
+      "evidence": {
+        "attempt_count": 2,
+        "dead_letter_count": 1,
+        "journals": 0,
+        "operation_status": "unknown",
+        "redrive_audits": 1,
+        "verify": {
+          "checks": 11,
+          "ok": true
+        }
+      },
+      "ok": true,
+      "scenario": "poison_message_redrive",
+      "status": "passed"
+    },
+    {
+      "boundary": "wrong provider amount is preserved beside a corrected later revision",
+      "evidence": {
+        "exception_difference_minor": 100,
+        "final_run_status": "clean",
+        "journal_count": 3,
+        "journal_delta": 0,
+        "statement_revisions": [
+          1,
+          2,
+          3
+        ],
+        "verify": {
+          "checks": 11,
+          "ok": true
+        }
+      },
+      "ok": true,
+      "scenario": "corrupted_statement_correction",
+      "status": "passed"
+    }
+  ],
+  "version": 1
+}

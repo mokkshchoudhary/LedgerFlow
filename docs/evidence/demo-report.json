@@ -1,0 +1,1004 @@
+{
+  "schema_version": 1,
+  "run": {
+    "id": "demo_ac8346a9a2f042ba9d92d413c8",
+    "scenario": "lost-response",
+    "status": "passed",
+    "merchant_id": "mer_fcbb31fdbeef43b9bd1264e504",
+    "merchant_name": "Willow Books",
+    "created_at": "2026-12-22T22:17:01.020650Z"
+  },
+  "order": [
+    {
+      "payment_id": "pay_34984d980490479f91c8e55012",
+      "order_reference": "WB-1042",
+      "amount_minor": 12500,
+      "currency": "GBP",
+      "fee_minor": 250,
+      "fee_rule": "2_percent_half_up_v1",
+      "status": "succeeded"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "action_path": "/v1/merchants/mer_fcbb31fdbeef43b9bd1264e504/payments",
+      "response_status": 202,
+      "response": {
+        "payment_id": "pay_34984d980490479f91c8e55012",
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "status": "accepted",
+        "status_url": "/v1/merchants/mer_fcbb31fdbeef43b9bd1264e504/payments/pay_34984d980490479f91c8e55012"
+      },
+      "key_redacted": true,
+      "created_at": "2026-12-22T22:17:01.366282Z"
+    },
+    {
+      "method": "POST",
+      "action_path": "/v1/merchants/mer_fcbb31fdbeef43b9bd1264e504/payments/pay_34984d980490479f91c8e55012/refunds",
+      "response_status": 202,
+      "response": {
+        "refund_id": "rfd_0ac3fcbc19d34815a32c8186af",
+        "operation_id": "op_a96e00290df7406b8bc5f9660e",
+        "status": "accepted",
+        "amount_minor": 2500,
+        "reserved_minor": 2500
+      },
+      "key_redacted": true,
+      "created_at": "2026-12-22T22:17:03.295718Z"
+    },
+    {
+      "method": "POST",
+      "action_path": "/v1/merchants/mer_fcbb31fdbeef43b9bd1264e504/payouts",
+      "response_status": 202,
+      "response": {
+        "payout_id": "pyo_1fd93329843c4b129598c44ddd",
+        "status": "awaiting_approval",
+        "amount_minor": 9750,
+        "reserved_minor": 9750
+      },
+      "key_redacted": true,
+      "created_at": "2026-12-22T22:17:04.799999Z"
+    },
+    {
+      "method": "POST",
+      "action_path": "/v1/merchants/mer_fcbb31fdbeef43b9bd1264e504/payouts/pyo_1fd93329843c4b129598c44ddd/approve",
+      "response_status": 200,
+      "response": {
+        "payout_id": "pyo_1fd93329843c4b129598c44ddd",
+        "status": "accepted",
+        "amount_minor": 9750,
+        "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84"
+      },
+      "key_redacted": true,
+      "created_at": "2026-12-22T22:17:04.942546Z"
+    }
+  ],
+  "operations": [
+    {
+      "operation_id": "op_b40ea12741684e65885073c6fb",
+      "provider_reference": "cap_372137b533584a579006715d6d",
+      "kind": "capture",
+      "amount_minor": 12500,
+      "currency": "GBP",
+      "status": "succeeded",
+      "provider_operation_id": "po_e31aa000129442849a8f7a33b8374f96",
+      "payment_id": "pay_34984d980490479f91c8e55012",
+      "refund_id": null,
+      "payout_id": null,
+      "provider_effective_at": "2026-12-22T22:17:01.828810Z",
+      "provider_occurred_at": "2026-12-22T22:17:01.828810Z"
+    },
+    {
+      "operation_id": "op_a96e00290df7406b8bc5f9660e",
+      "provider_reference": "ref_31e290e729694d98b6052e0492",
+      "kind": "refund",
+      "amount_minor": 2500,
+      "currency": "GBP",
+      "status": "succeeded",
+      "provider_operation_id": "po_13f7aab000c74939acf3eafef5ae1e28",
+      "payment_id": null,
+      "refund_id": "rfd_0ac3fcbc19d34815a32c8186af",
+      "payout_id": null,
+      "provider_effective_at": "2026-12-22T22:17:03.639970Z",
+      "provider_occurred_at": "2026-12-22T22:17:03.639970Z"
+    },
+    {
+      "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84",
+      "provider_reference": "pay_df4a3cab7c4e4ece8d1eb33243",
+      "kind": "payout",
+      "amount_minor": 9750,
+      "currency": "GBP",
+      "status": "succeeded",
+      "provider_operation_id": "po_bc37d966e7a54af19ab119140d3da15f",
+      "payment_id": null,
+      "refund_id": null,
+      "payout_id": "pyo_1fd93329843c4b129598c44ddd",
+      "provider_effective_at": "2026-12-22T22:17:05.179047Z",
+      "provider_occurred_at": "2026-12-22T22:17:05.179047Z"
+    }
+  ],
+  "events": {
+    "outbox": [
+      {
+        "event_id": "evt_5cf57366a2ed4ec4b4753543b0",
+        "type": "payment.capture.requested",
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:01.366282Z"
+      },
+      {
+        "event_id": "evt_233804a866e1421292108c9ee4",
+        "type": "operation.processing",
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:01.723931Z"
+      },
+      {
+        "event_id": "evt_f4c7927597514573a5428fb434",
+        "type": "operation.unknown",
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:01.875389Z"
+      },
+      {
+        "event_id": "evt_e9a2532bdb9a4f2d9c910ed275",
+        "type": "operation.succeeded",
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:02.392592Z"
+      },
+      {
+        "event_id": "evt_847f611bf94e4240a1ff13ebe7",
+        "type": "payment.refund.requested",
+        "operation_id": "op_a96e00290df7406b8bc5f9660e",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:03.295718Z"
+      },
+      {
+        "event_id": "evt_0455f5e3fbb04b4d9b125d5ed7",
+        "type": "operation.processing",
+        "operation_id": "op_a96e00290df7406b8bc5f9660e",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:03.526795Z"
+      },
+      {
+        "event_id": "evt_01898309aabb4d0583c66bde4a",
+        "type": "operation.succeeded",
+        "operation_id": "op_a96e00290df7406b8bc5f9660e",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:03.700402Z"
+      },
+      {
+        "event_id": "evt_9afb82b7287945508ec34b04e9",
+        "type": "payment.payout.requested",
+        "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:04.942546Z"
+      },
+      {
+        "event_id": "evt_93751fe0381c452aa829189a2e",
+        "type": "operation.processing",
+        "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:05.113673Z"
+      },
+      {
+        "event_id": "evt_3f4f2dfa56ef43f59decb2ab14",
+        "type": "operation.succeeded",
+        "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84",
+        "published": true,
+        "attempt_count": 1,
+        "created_at": "2026-12-22T22:17:05.205453Z"
+      }
+    ],
+    "http_attempts": [
+      {
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "channel": "provider_http",
+        "attempt_no": 1,
+        "outcome": "network_error",
+        "http_status": null,
+        "created_at": "2026-12-22T22:17:01.723931Z"
+      },
+      {
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "channel": "callback",
+        "attempt_no": 1,
+        "outcome": "stale",
+        "http_status": 202,
+        "created_at": "2026-12-22T22:17:02.392228Z"
+      },
+      {
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "channel": "callback",
+        "attempt_no": 2,
+        "outcome": "applied",
+        "http_status": 202,
+        "created_at": "2026-12-22T22:17:02.392592Z"
+      },
+      {
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "channel": "callback",
+        "attempt_no": 3,
+        "outcome": "duplicate",
+        "http_status": 202,
+        "created_at": "2026-12-22T22:17:02.572211Z"
+      },
+      {
+        "operation_id": "op_a96e00290df7406b8bc5f9660e",
+        "channel": "provider_http",
+        "attempt_no": 1,
+        "outcome": "http_response",
+        "http_status": 200,
+        "created_at": "2026-12-22T22:17:03.526795Z"
+      },
+      {
+        "operation_id": "op_a96e00290df7406b8bc5f9660e",
+        "channel": "callback",
+        "attempt_no": 1,
+        "outcome": "duplicate",
+        "http_status": 202,
+        "created_at": "2026-12-22T22:17:04.158774Z"
+      },
+      {
+        "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84",
+        "channel": "provider_http",
+        "attempt_no": 1,
+        "outcome": "http_response",
+        "http_status": 200,
+        "created_at": "2026-12-22T22:17:05.113673Z"
+      },
+      {
+        "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84",
+        "channel": "callback",
+        "attempt_no": 1,
+        "outcome": "duplicate",
+        "http_status": 202,
+        "created_at": "2026-12-22T22:17:05.251934Z"
+      }
+    ],
+    "callback_receipts": [
+      {
+        "event_id": "evt_4a5aa3a911384ee69653cd84e990bfd0",
+        "delivery_id": "cdl_d56a2f581698427f84f8e38db413d789",
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "result": "stale",
+        "created_at": "2026-12-22T22:17:02.392228Z"
+      },
+      {
+        "event_id": "evt_29c7a2675ae147bfb89db5f2dbdbe753",
+        "delivery_id": "cdl_bb11c05a37164e0d99af0891c9970729",
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "result": "applied",
+        "created_at": "2026-12-22T22:17:02.392592Z"
+      },
+      {
+        "event_id": "evt_29c7a2675ae147bfb89db5f2dbdbe753",
+        "delivery_id": "cdl_21657ba398b345ffb027b9fb667f9164",
+        "operation_id": "op_b40ea12741684e65885073c6fb",
+        "result": "duplicate",
+        "created_at": "2026-12-22T22:17:02.572211Z"
+      },
+      {
+        "event_id": "evt_07e728981caf48a5b44a02d8227c022f",
+        "delivery_id": "cdl_cb4098dd61304ae089d8cf4de3460da1",
+        "operation_id": "op_a96e00290df7406b8bc5f9660e",
+        "result": "duplicate",
+        "created_at": "2026-12-22T22:17:04.158774Z"
+      },
+      {
+        "event_id": "evt_0a1eead42a7a4b369832ef06574e00a2",
+        "delivery_id": "cdl_1c0d397af9bb4034ba580093ff52ab6b",
+        "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84",
+        "result": "duplicate",
+        "created_at": "2026-12-22T22:17:05.251934Z"
+      }
+    ]
+  },
+  "journals": [
+    {
+      "journal_id": "jrn_0ebc59de97e74016ba96308714",
+      "operation_id": "op_b40ea12741684e65885073c6fb",
+      "event_reference": "cap_372137b533584a579006715d6d",
+      "currency": "GBP",
+      "created_at": "2026-12-22T22:17:02.392592Z",
+      "postings": [
+        {
+          "account_id": "acct_b8ba517b63514b04b53621d194",
+          "side": "credit",
+          "amount_minor": 250,
+          "currency": "GBP"
+        },
+        {
+          "account_id": "acct_750fedb7c42d474d9b27ff320f",
+          "side": "credit",
+          "amount_minor": 12250,
+          "currency": "GBP"
+        },
+        {
+          "account_id": "acct_003393f0201047299597c5e6fa",
+          "side": "debit",
+          "amount_minor": 12500,
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "journal_id": "jrn_cd88696731394f92b430afe574",
+      "operation_id": "op_a96e00290df7406b8bc5f9660e",
+      "event_reference": "ref_31e290e729694d98b6052e0492",
+      "currency": "GBP",
+      "created_at": "2026-12-22T22:17:03.700402Z",
+      "postings": [
+        {
+          "account_id": "acct_003393f0201047299597c5e6fa",
+          "side": "credit",
+          "amount_minor": 2500,
+          "currency": "GBP"
+        },
+        {
+          "account_id": "acct_750fedb7c42d474d9b27ff320f",
+          "side": "debit",
+          "amount_minor": 2500,
+          "currency": "GBP"
+        }
+      ]
+    },
+    {
+      "journal_id": "jrn_9bccfb4260e04317aeb380f7fb",
+      "operation_id": "op_ee1ffc9cec184f9f8cbf8a7b84",
+      "event_reference": "pay_df4a3cab7c4e4ece8d1eb33243",
+      "currency": "GBP",
+      "created_at": "2026-12-22T22:17:05.205453Z",
+      "postings": [
+        {
+          "account_id": "acct_750fedb7c42d474d9b27ff320f",
+          "side": "debit",
+          "amount_minor": 9750,
+          "currency": "GBP"
+        },
+        {
+          "account_id": "acct_003393f0201047299597c5e6fa",
+          "side": "credit",
+          "amount_minor": 9750,
+          "currency": "GBP"
+        }
+      ]
+    }
+  ],
+  "statements": [
+    {
+      "statement_id": "stm_a1e10f0ec52b4c2fbc23c8e53b",
+      "statement_identifier": "stmt_b3d06e541a640fb4a03d8b9f48",
+      "revision": 1,
+      "source": "simulator",
+      "opening_balance_minor": 0,
+      "closing_balance_minor": 10100,
+      "checksum": "e225240183e1bf6d5149bd82714da524e9307d90d031a4b54ddd0dc0dbee9997",
+      "period_start": "2026-12-22T22:17:01.020650Z",
+      "period_end": "2026-12-23T22:17:01.020650Z",
+      "lines": [
+        {
+          "line_id": "L1",
+          "operation_reference": "cap_372137b533584a579006715d6d",
+          "kind": "capture",
+          "amount_minor": 12500,
+          "currency": "GBP",
+          "effective_at": "2026-12-22T22:17:01.828810Z"
+        },
+        {
+          "line_id": "L2",
+          "operation_reference": "ref_31e290e729694d98b6052e0492",
+          "kind": "refund",
+          "amount_minor": -2400,
+          "currency": "GBP",
+          "effective_at": "2026-12-22T22:17:03.639970Z"
+        }
+      ]
+    },
+    {
+      "statement_id": "stm_7b084b0123ca4237b2ca0a36f9",
+      "statement_identifier": "stmt_b3d06e541a640fb4a03d8b9f48",
+      "revision": 2,
+      "source": "simulator",
+      "opening_balance_minor": 0,
+      "closing_balance_minor": 10000,
+      "checksum": "56598e77b4bcd1789bb8a5aa5b9518bba04fd597493b4c08761fd94e4a61b6ce",
+      "period_start": "2026-12-22T22:17:01.020650Z",
+      "period_end": "2026-12-23T22:17:01.020650Z",
+      "lines": [
+        {
+          "line_id": "L1",
+          "operation_reference": "cap_372137b533584a579006715d6d",
+          "kind": "capture",
+          "amount_minor": 12500,
+          "currency": "GBP",
+          "effective_at": "2026-12-22T22:17:01.828810Z"
+        },
+        {
+          "line_id": "L2",
+          "operation_reference": "ref_31e290e729694d98b6052e0492",
+          "kind": "refund",
+          "amount_minor": -2500,
+          "currency": "GBP",
+          "effective_at": "2026-12-22T22:17:03.639970Z"
+        }
+      ]
+    },
+    {
+      "statement_id": "stm_0e0d59cce79747fa86973c670f",
+      "statement_identifier": "stmt_b3d06e541a640fb4a03d8b9f48",
+      "revision": 3,
+      "source": "simulator",
+      "opening_balance_minor": 0,
+      "closing_balance_minor": 250,
+      "checksum": "0f008fe9b34474d1e8732155fdf53f94e8bba48846e67daac4b900e66d430bb1",
+      "period_start": "2026-12-22T22:17:01.020650Z",
+      "period_end": "2026-12-23T22:17:01.020650Z",
+      "lines": [
+        {
+          "line_id": "L1",
+          "operation_reference": "cap_372137b533584a579006715d6d",
+          "kind": "capture",
+          "amount_minor": 12500,
+          "currency": "GBP",
+          "effective_at": "2026-12-22T22:17:01.828810Z"
+        },
+        {
+          "line_id": "L2",
+          "operation_reference": "ref_31e290e729694d98b6052e0492",
+          "kind": "refund",
+          "amount_minor": -2500,
+          "currency": "GBP",
+          "effective_at": "2026-12-22T22:17:03.639970Z"
+        },
+        {
+          "line_id": "L3",
+          "operation_reference": "pay_df4a3cab7c4e4ece8d1eb33243",
+          "kind": "payout",
+          "amount_minor": -9750,
+          "currency": "GBP",
+          "effective_at": "2026-12-22T22:17:05.179047Z"
+        }
+      ]
+    }
+  ],
+  "reconciliation_runs": [
+    {
+      "run_id": "run_5f6a2ff58c014d688a6bb62add",
+      "statement_id": "stm_a1e10f0ec52b4c2fbc23c8e53b",
+      "status": "exceptions",
+      "difference_minor": 100,
+      "open_material_exceptions": 0
+    },
+    {
+      "run_id": "run_685112ad6dd34f10a58af58268",
+      "statement_id": "stm_7b084b0123ca4237b2ca0a36f9",
+      "status": "clean",
+      "difference_minor": 0,
+      "open_material_exceptions": 0
+    },
+    {
+      "run_id": "run_196d0147a7b54ee69e9702eaaa",
+      "statement_id": "stm_0e0d59cce79747fa86973c670f",
+      "status": "clean",
+      "difference_minor": 0,
+      "open_material_exceptions": 0
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "key": "charge",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "payment command HTTP status",
+          "expected": 202,
+          "actual": 202,
+          "ok": true
+        },
+        {
+          "name": "payment status after lost reply",
+          "expected": "unknown",
+          "actual": "unknown",
+          "ok": true
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-22T22:17:01.909352Z",
+          "title": "Processor accepted capture; reply was lost and callbacks are held."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Payment detail",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/payments/pay_34984d980490479f91c8e55012"
+        },
+        {
+          "label": "Capture operation",
+          "href": "/v1/merchants/mer_fcbb31fdbeef43b9bd1264e504/operations/op_b40ea12741684e65885073c6fb"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "key": "retry",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "retry HTTP status",
+          "expected": 202,
+          "actual": 202,
+          "ok": true
+        },
+        {
+          "name": "retry payment id",
+          "expected": "pay_34984d980490479f91c8e55012",
+          "actual": "pay_34984d980490479f91c8e55012",
+          "ok": true
+        },
+        {
+          "name": "retry operation id",
+          "expected": "op_b40ea12741684e65885073c6fb",
+          "actual": "op_b40ea12741684e65885073c6fb",
+          "ok": true
+        },
+        {
+          "name": "independent provider capture count",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "name": "capture journal count",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "name": "duplicate success callback deliveries",
+          "expected": 2,
+          "actual": 2,
+          "ok": true
+        },
+        {
+          "name": "stale processing callback deliveries",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "name": "independent processor callback delivery attempts",
+          "expected": 3,
+          "actual": 3,
+          "ok": true
+        },
+        {
+          "name": "capture final status",
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "ok": true
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-22T22:17:03.175475Z",
+          "title": "Original key replayed; held callbacks delivered with duplicate success and stale processing."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Capture payment",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/payments/pay_34984d980490479f91c8e55012"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "key": "refund",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "refund status",
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "ok": true
+        },
+        {
+          "name": "refundable amount after refund",
+          "expected": 10000,
+          "actual": 10000,
+          "ok": true
+        },
+        {
+          "name": "merchant payable after refund",
+          "expected": 9750,
+          "actual": 9750,
+          "ok": true
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-22T22:17:03.843444Z",
+          "title": "\u00a325.00 refund completed; \u00a3100.00 remains refundable."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Refund",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/refunds/rfd_0ac3fcbc19d34815a32c8186af"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "key": "reconcile",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "incorrect statement difference in pence",
+          "expected": 100,
+          "actual": 100,
+          "ok": true
+        },
+        {
+          "name": "payout blocked by material exception",
+          "expected": "blocked",
+          "actual": "blocked",
+          "ok": true
+        },
+        {
+          "name": "corrected statement difference in pence",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "journal rows changed during statement correction",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "original exception resolution",
+          "expected": "resolved",
+          "actual": "resolved",
+          "ok": true
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-22T22:17:04.547215Z",
+          "title": "Revision 1 showed a \u00a31.00 refund mismatch; the payout hold was active."
+        },
+        {
+          "at": "2026-12-22T22:17:04.547241Z",
+          "title": "Revision 2 reconciled; the original exception awaits reviewer resolution."
+        },
+        {
+          "at": "2026-12-22T22:17:04.691317Z",
+          "title": "Reviewer resolved the original exception with the clean corrected run."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Wrong statement",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/reconciliation/statements/stm_a1e10f0ec52b4c2fbc23c8e53b"
+        },
+        {
+          "label": "Corrected statement",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/reconciliation/statements/stm_7b084b0123ca4237b2ca0a36f9"
+        },
+        {
+          "label": "Original exception",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/reconciliation/exceptions/exc_9a180ef850f34e4695f6d15623"
+        },
+        {
+          "label": "Resolved exception",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/reconciliation/exceptions/exc_9a180ef850f34e4695f6d15623"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "key": "payout",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "payout request status",
+          "expected": "awaiting_approval",
+          "actual": "awaiting_approval",
+          "ok": true
+        },
+        {
+          "name": "payout status",
+          "expected": "succeeded",
+          "actual": "succeeded",
+          "ok": true
+        },
+        {
+          "name": "remaining provider clearing in pence",
+          "expected": 250,
+          "actual": 250,
+          "ok": true
+        },
+        {
+          "name": "final statement difference in pence",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "payable after payout in pence",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-22T22:17:04.842415Z",
+          "title": "Operator reserved \u00a397.50 and requested payout approval."
+        },
+        {
+          "at": "2026-12-22T22:17:05.464589Z",
+          "title": "Reviewer approved payout; provider settled it and final statement reconciled."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Payout request",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/payouts/pyo_1fd93329843c4b129598c44ddd"
+        },
+        {
+          "label": "Payout",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/payouts/pyo_1fd93329843c4b129598c44ddd"
+        },
+        {
+          "label": "Final statement",
+          "href": "/m/mer_fcbb31fdbeef43b9bd1264e504/reconciliation/statements/stm_0e0d59cce79747fa86973c670f"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "key": "prove",
+      "status": "passed",
+      "checks": [
+        {
+          "name": "capture_count",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "name": "refund_count",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "name": "payout_count",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "name": "journal_count",
+          "expected": 3,
+          "actual": 3,
+          "ok": true
+        },
+        {
+          "name": "posting_count",
+          "expected": 7,
+          "actual": 7,
+          "ok": true
+        },
+        {
+          "name": "debit_turnover_minor",
+          "expected": 24750,
+          "actual": 24750,
+          "ok": true
+        },
+        {
+          "name": "credit_turnover_minor",
+          "expected": 24750,
+          "actual": 24750,
+          "ok": true
+        },
+        {
+          "name": "provider_clearing_minor",
+          "expected": 250,
+          "actual": 250,
+          "ok": true
+        },
+        {
+          "name": "platform_fee_revenue_minor",
+          "expected": 250,
+          "actual": 250,
+          "ok": true
+        },
+        {
+          "name": "merchant_payable_minor",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "active_reservations",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "final_statement_difference_minor",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "unresolved_exceptions",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "unbalanced_journals",
+          "expected": 0,
+          "actual": 0,
+          "ok": true
+        },
+        {
+          "name": "independent_provider_capture_count",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "name": "independent_provider_operation_count",
+          "expected": 3,
+          "actual": 3,
+          "ok": true
+        }
+      ],
+      "events": [
+        {
+          "at": "2026-12-22T22:17:05.999379Z",
+          "title": "Canonical ledger and independent processor totals agree."
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Evidence bundle",
+          "href": "/v1/demo/runs/demo_ac8346a9a2f042ba9d92d413c8/evidence"
+        }
+      ]
+    }
+  ],
+  "sanitization": {
+    "credentials_included": false,
+    "session_tokens_included": false,
+    "api_keys_included": false,
+    "idempotency_keys_included": false,
+    "processor_admin_token_included": false,
+    "callback_signatures_included": false
+  },
+  "processor_inspector": [
+    {
+      "reference": "cap_372137b533584a579006715d6d",
+      "provider_operation_id": "po_e31aa000129442849a8f7a33b8374f96",
+      "kind": "capture",
+      "status": "succeeded",
+      "failure_code": null,
+      "amount_minor": 12500,
+      "currency": "GBP",
+      "original_reference": null,
+      "effective_at": "2026-12-22T22:17:01.828810Z",
+      "recorded_at": "2026-12-22T22:17:01.828810Z",
+      "attempt_count": 1,
+      "callbacks": [
+        {
+          "event_id": "evt_29c7a2675ae147bfb89db5f2dbdbe753",
+          "type": "operation.succeeded",
+          "state": "delivered",
+          "deliveries": [
+            {
+              "delivery_id": "cdl_bb11c05a37164e0d99af0891c9970729",
+              "at": "2026-12-22T22:17:02.556459Z",
+              "status_code": 202,
+              "error": null
+            },
+            {
+              "delivery_id": "cdl_21657ba398b345ffb027b9fb667f9164",
+              "at": "2026-12-22T22:17:02.601599Z",
+              "status_code": 202,
+              "error": null
+            }
+          ]
+        },
+        {
+          "event_id": "evt_4a5aa3a911384ee69653cd84e990bfd0",
+          "type": "operation.processing",
+          "state": "delivered",
+          "deliveries": [
+            {
+              "delivery_id": "cdl_d56a2f581698427f84f8e38db413d789",
+              "at": "2026-12-22T22:17:02.460453Z",
+              "status_code": 202,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "ref_31e290e729694d98b6052e0492",
+      "provider_operation_id": "po_13f7aab000c74939acf3eafef5ae1e28",
+      "kind": "refund",
+      "status": "succeeded",
+      "failure_code": null,
+      "amount_minor": 2500,
+      "currency": "GBP",
+      "original_reference": "cap_372137b533584a579006715d6d",
+      "effective_at": "2026-12-22T22:17:03.639970Z",
+      "recorded_at": "2026-12-22T22:17:03.639970Z",
+      "attempt_count": 1,
+      "callbacks": [
+        {
+          "event_id": "evt_07e728981caf48a5b44a02d8227c022f",
+          "type": "operation.succeeded",
+          "state": "delivered",
+          "deliveries": [
+            {
+              "delivery_id": "cdl_cb4098dd61304ae089d8cf4de3460da1",
+              "at": "2026-12-22T22:17:04.212903Z",
+              "status_code": 202,
+              "error": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "reference": "pay_df4a3cab7c4e4ece8d1eb33243",
+      "provider_operation_id": "po_bc37d966e7a54af19ab119140d3da15f",
+      "kind": "payout",
+      "status": "succeeded",
+      "failure_code": null,
+      "amount_minor": 9750,
+      "currency": "GBP",
+      "original_reference": null,
+      "effective_at": "2026-12-22T22:17:05.179047Z",
+      "recorded_at": "2026-12-22T22:17:05.179047Z",
+      "attempt_count": 1,
+      "callbacks": [
+        {
+          "event_id": "evt_0a1eead42a7a4b369832ef06574e00a2",
+          "type": "operation.succeeded",
+          "state": "delivered",
+          "deliveries": [
+            {
+              "delivery_id": "cdl_1c0d397af9bb4034ba580093ff52ab6b",
+              "at": "2026-12-22T22:17:05.298044Z",
+              "status_code": 202,
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+secrets/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+*.egg-info/
+dist/
+build/
+
+/test-results/
+
+# node
+node_modules/
+.next/
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+coverage/
+
+# generated evidence / large artefacts (link local paths in reports instead)
+docs/evidence/generated/
+docs/evidence/*.webm
+benchmark-results/
+backups/
+*.log
+
+# tooling
+.gaffer/
+.claude/settings.local.json
+.scaffold.log

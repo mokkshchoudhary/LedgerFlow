@@ -1,0 +1,40 @@
+name: Scale benchmarks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081 # v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --frozen
+      - name: Generate throwaway secrets
+        run: python infrastructure/docker/setup.py
+      - name: Start the database and the broker
+        run: docker compose up -d --wait db rabbitmq
+      - name: Run bounded scale benchmark
+        run: python scripts/check.py --only scale-benchmark
+      - name: Upload benchmark measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: scale-benchmark-results
+          path: benchmark-results/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Stop stack
+        if: always()
+        run: docker compose stop

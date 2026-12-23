@@ -1,0 +1,46 @@
+groups:
+  - name: ledgerflow-local
+    rules:
+      - alert: LedgerFlowRelayStalled
+        expr: ledgerflow_outbox_oldest_unpublished_seconds > 120
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Outbox relay appears stalled
+          runbook: docs/runbooks/stalled-relay.md
+      - alert: LedgerFlowDeadLettersGrowing
+        expr: ledgerflow_dead_letters_open > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: Open dead letters need inspection
+          runbook: docs/runbooks/growing-dead-letters.md
+      - alert: LedgerFlowUnknownOperationAged
+        expr: ledgerflow_operations_unknown_oldest_seconds > 300
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Unknown provider result exceeded its resolution threshold
+          runbook: docs/runbooks/aged-unknown-result.md
+      - alert: LedgerFlowInvariantViolation
+        expr: ledgerflow_invariant_violations > 0
+        for: 0m
+        labels: {severity: critical}
+        annotations:
+          summary: A ledger invariant violation was observed
+          runbook: docs/runbooks/imbalance.md
+      - alert: LedgerFlowReconciliationOpen
+        expr: ledgerflow_reconciliation_open_exceptions > 0 or ledgerflow_reconciliation_difference_minor != 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: Reconciliation is not clean
+          runbook: docs/runbooks/failed-reconciliation.md
+      - alert: LedgerFlowOperationalMetricAbsent
+        expr: absent(ledgerflow_http_requests_total) or absent(ledgerflow_http_request_duration_seconds_count) or absent(ledgerflow_worker_operations_total) or absent(ledgerflow_outbox_oldest_unpublished_seconds) or absent(ledgerflow_outbox_pending) or absent(ledgerflow_queue_messages) or absent(ledgerflow_provider_attempts_total) or absent(ledgerflow_duplicates_suppressed_total) or absent(ledgerflow_operations_unknown) or absent(ledgerflow_operations_unknown_oldest_seconds) or absent(ledgerflow_reconciliation_open_exceptions) or absent(ledgerflow_reconciliation_difference_minor) or absent(ledgerflow_invariant_violations) or absent(ledgerflow_dead_letters_open)
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: One or more expected LedgerFlow metrics are absent
+          description: Inspect the API scrape and the PostgreSQL or RabbitMQ dependency for the missing metric family.
+          runbook: docs/runbooks/metrics-absent.md

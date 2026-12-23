@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: LedgerFlow local
+    orgId: 1
+    folder: LedgerFlow
+    type: file
+    disableDeletion: true
+    editable: false
+    options:
+      path: /etc/grafana/provisioning/dashboards

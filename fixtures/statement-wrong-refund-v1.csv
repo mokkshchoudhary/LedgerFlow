@@ -1,0 +1,3 @@
+line_id,operation_reference,kind,amount_minor,currency,effective_at
+L1,cap_WB1042,capture,12500,GBP,2026-01-15T09:00:00Z
+L2,ref_WB1042,refund,-2400,GBP,2026-01-15T09:05:00Z

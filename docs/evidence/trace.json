@@ -1,0 +1,122 @@
+{
+  "trace_id": "93e47b9d7d9cfdce50e1a270fa94556d",
+  "spans": [
+    {
+      "service": "ledgerflow-api",
+      "name": "HTTP POST",
+      "span": "92835eb020402427",
+      "parent": "",
+      "links": [],
+      "ms": 22.5,
+      "status_code": "200",
+      "route": "/v1/demo/runs/{run_id}/advance",
+      "start_ms": 0
+    },
+    {
+      "service": "ledgerflow-relay",
+      "name": "outbox.publish",
+      "span": "156660047238185c",
+      "parent": "92835eb020402427",
+      "links": [],
+      "ms": 2.4,
+      "start_ms": 334.9
+    },
+    {
+      "service": "ledgerflow-worker",
+      "name": "worker.consume",
+      "span": "ea555f8fbc5f1620",
+      "parent": "156660047238185c",
+      "links": [],
+      "ms": 97.2,
+      "start_ms": 337
+    },
+    {
+      "service": "ledgerflow-worker",
+      "name": "provider.http",
+      "span": "f96017e3fe7684d3",
+      "parent": "ea555f8fbc5f1620",
+      "links": [],
+      "ms": 31.6,
+      "route": "/captures",
+      "start_ms": 368.3
+    },
+    {
+      "service": "processor-sim",
+      "name": "HTTP POST",
+      "span": "22419c0dd57b699c",
+      "parent": "f96017e3fe7684d3",
+      "links": [],
+      "ms": 29.2,
+      "status_code": "204",
+      "route": "/captures",
+      "start_ms": 370.6
+    },
+    {
+      "service": "processor-sim",
+      "name": "callback.deliver",
+      "span": "d48fffa9d859126c",
+      "parent": "22419c0dd57b699c",
+      "links": [],
+      "ms": 55,
+      "start_ms": 592.3
+    },
+    {
+      "service": "processor-sim",
+      "name": "callback.deliver",
+      "span": "29c95d9e7bab233e",
+      "parent": "22419c0dd57b699c",
+      "links": [],
+      "ms": 28,
+      "start_ms": 593.2
+    },
+    {
+      "service": "ledgerflow-api",
+      "name": "HTTP POST",
+      "span": "da278772ed6b6a16",
+      "parent": "29c95d9e7bab233e",
+      "links": [],
+      "ms": 22.6,
+      "status_code": "202",
+      "route": "/internal/processor/callbacks",
+      "start_ms": 597
+    },
+    {
+      "service": "ledgerflow-api",
+      "name": "HTTP POST",
+      "span": "cccfc81b4e04642d",
+      "parent": "d48fffa9d859126c",
+      "links": [],
+      "ms": 45.4,
+      "status_code": "202",
+      "route": "/internal/processor/callbacks",
+      "start_ms": 597.8
+    },
+    {
+      "service": "ledgerflow-relay",
+      "name": "outbox.publish",
+      "span": "5f8d517bb54fc92f",
+      "parent": "ea555f8fbc5f1620",
+      "links": [],
+      "ms": 1.3,
+      "start_ms": 599.5
+    },
+    {
+      "service": "ledgerflow-relay",
+      "name": "outbox.publish",
+      "span": "3708574b6e94bd91",
+      "parent": "ea555f8fbc5f1620",
+      "links": [],
+      "ms": 1,
+      "start_ms": 601
+    },
+    {
+      "service": "ledgerflow-relay",
+      "name": "outbox.publish",
+      "span": "f651f580e890da53",
+      "parent": "cccfc81b4e04642d",
+      "links": [],
+      "ms": 1.9,
+      "start_ms": 863.9
+    }
+  ]
+}
