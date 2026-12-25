@@ -172,6 +172,13 @@ Results of real runs, all listed in [docs/evidence](docs/evidence/README.md):
 - [Failure matrix](docs/evidence/fault-matrix.json): what was broken on purpose and what was found afterwards.
 - [Runbooks](docs/runbooks/) for a stalled relay, dead letters, unknown results, an imbalance and failed reconciliation.
 
+## How this was built
+
+AI coding agents (OpenAI Codex and Claude Code) wrote most of the code, tests and documentation. The repository owner
+directed the work. The agents worked from the written specification in [AGENTS.md](AGENTS.md), and
+[docs/progress.md](docs/progress.md) lists each requirement with its check and result. GitHub Actions runs the tests on
+every push, with real PostgreSQL and RabbitMQ for the integration tests.
+
 ## Limits
 
 LedgerFlow is a demonstration. It has not been reviewed for production, for regulatory compliance or for commercial use.

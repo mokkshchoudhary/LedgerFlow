@@ -32,7 +32,7 @@ and settled after 13 s, median values.
 
 All three runs below used the same workload, seed and computer.
 
-| Run | Undelivered after 10 minutes | Final result p50 / p95 | Rows read from `postings` | Verdict |
+| Run | Undelivered after 10 minutes | Final result p50 / p95 | Rows read by full scans of `postings` | Verdict |
 | --- | ---: | ---: | ---: | --- |
 | 1. Before | 6,085 | 263 / 446 s | 1,356 million | FAIL |
 | 2. Relay marks a batch in one transaction | 2,833 | 269 / 472 s | 1,356 million | FAIL |

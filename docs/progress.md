@@ -130,6 +130,7 @@ The repository was pushed on 2026-12-23. The newest result is on the [Actions pa
 | --- | --- | --- |
 | [51210789044](https://github.com/mokkshchoudhary/LedgerFlow/actions/runs/51210789044) | all four jobs failed | On Linux the setup container could not write into a folder owned by another user (fixed in `compose.yaml` and `setup.py`). With Linux fonts the overview's daily table was 1 pixel wider than a phone screen (it now scrolls in its own box). One unit test needed PostgreSQL (moved to the integration tests). One callback test counted callbacks of earlier tests (fixed) |
 | [51213718964](https://github.com/mokkshchoudhary/LedgerFlow/actions/runs/51213718964) | python, web and browser-smoke passed; integration 307 passed, 1 failed | A demo test copied the first run's evidence before that run's last callback had arrived. The test now waits for it |
+| [51215867181](https://github.com/mokkshchoudhary/LedgerFlow/actions/runs/51215867181) | all four jobs passed | 308 integration, 47 unit and release, 17 web unit, 84 browser, 16 live browser and 7 backup tests |
 
 ## Next action
 

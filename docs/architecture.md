@@ -206,7 +206,7 @@ The run difference is provider closing balance minus application closing balance
 
 ## Migrations
 
-There are two independent Alembic trees: `migrations/application` and `migrations/processor`. The application history is linear from `0001` through `0005`; the processor tree starts at `0001_processor_records`. Each tree has its own `alembic.ini` and environment. Migration commands use the matching owner role: `ledgerflow_owner` for application tables and `processor_owner` for processor tables. Runtime roles are `ledgerflow_app` and `processor_app`; they receive limited grants and do not own the tables.
+There are two independent Alembic trees: `migrations/application` and `migrations/processor`. The application history is linear from `0001` through `0008`; the processor tree starts at `0001_processor_records`. Each tree has its own `alembic.ini` and environment. Migration commands use the matching owner role: `ledgerflow_owner` for application tables and `processor_owner` for processor tables. Runtime roles are `ledgerflow_app` and `processor_app`; they receive limited grants and do not own the tables.
 
 Add a new numbered revision to the correct tree, set `down_revision` to that tree's current head, and grant the runtime role only the access it needs. Do not edit a revision already used by a later migration. Application migration settings and role names are defined in the migration environment and `contracts/conventions.md`.
 
