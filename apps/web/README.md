@@ -8,12 +8,12 @@ The main README explains how to start the whole application with Docker Compose.
 
 Run these commands in this folder:
 
-| Command | What it does |
-| --- | --- |
-| `npm ci` | Install the locked dependencies |
-| `npm run lint` and `npm run typecheck` | Check the code |
-| `npm run test` | Run the unit tests |
-| `npm run build` | Build for production |
+| Command                                 | What it does                                                  |
+| --------------------------------------- | ------------------------------------------------------------- |
+| `npm ci`                                | Install the locked dependencies                               |
+| `npm run lint` and `npm run typecheck`  | Check the code                                                |
+| `npm run test`                          | Run the unit tests                                            |
+| `npm run build`                         | Build for production                                          |
 | `npx playwright test --project=screens` | Run the browser tests with prepared API replies (build first) |
-| `npm run e2e:live` | Run the browser tests against the running application |
-| `npm run api:types` | Generate the API types from the OpenAPI contract |
+| `npm run e2e:live`                      | Run the browser tests against the running application         |
+| `npm run api:types`                     | Generate the API types from the OpenAPI contract              |
