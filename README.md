@@ -175,10 +175,9 @@ Results of real runs, all listed in [docs/evidence](docs/evidence/README.md):
 ## How this was built
 
 The repository owner wrote the specification in [AGENTS.md](AGENTS.md) and directed the work: the architecture, the
-ledger rules, the failure cases and the acceptance checks. AI coding agents (OpenAI Codex and Claude Code) wrote most of
-the code, tests and documentation from it. [docs/progress.md](docs/progress.md) lists each requirement with its check
-and result. GitHub Actions runs the tests on
-every push, with real PostgreSQL and RabbitMQ for the integration tests.
+ledger rules, the failure cases and the acceptance checks. [docs/progress.md](docs/progress.md) lists each requirement
+with its check and result. GitHub Actions runs the tests on every push, with real PostgreSQL and RabbitMQ for the
+integration tests.
 
 ## Limits
 
